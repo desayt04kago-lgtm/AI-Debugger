@@ -1,0 +1,5 @@
+{
+  "cause": "Пользователь ввёл нечисловое значение 'фыв' вместо целого числа, и int() не смог преобразовать эту строку в число.",
+  "explanation": "Функция int() принимает только строки, содержащие целочисленный литерал; 'фыв' не является числом, поэтому возникает ValueError. Блок except перехватывает исключение, логирует его и цикл продолжается, но ввод остаётся некорректным.",
+  "fixed_code": "from ai_debugger import setup_ai_debugger\nfrom loguru import logger\nsetup_ai_debugger()\n\n\ndef read_int():\n    while True:\n        raw = input()\n        try:\n            return int(raw)\n        except ValueError:\n            logger.error(f'Некорректный ввод: {raw!r}. Ожидался целый число.')\n\n\nwhile True:\n    try:\n        n1 = read_int()\n        n2 = read_int()\n        print(n1 / n2)\n    except Exception as e:\n        logger.exception(e)"
+}
